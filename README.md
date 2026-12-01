@@ -2,6 +2,16 @@
 
 *One Organization. One Intelligence.*
 
+[![CI](https://github.com/imaantarek26/KORVIA-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/imaantarek26/KORVIA-AI/actions/workflows/ci.yml)
+
+## Screenshots
+
+| Dashboard | Chat with cited answer |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Chat](docs/screenshots/chat.png) |
+| **Knowledge Hub** | **AI Agents** |
+| ![Knowledge Hub](docs/screenshots/knowledge-hub.png) | ![AI Agents](docs/screenshots/agents.png) |
+
 An agent-style RAG application. Staff ask questions in plain English and get
 cited, checked answers from company documents, limited to what their role may read.
 It uses a local model (Ollama), so documents stay on your machine.
