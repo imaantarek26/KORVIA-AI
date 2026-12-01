@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Workflows</h1><p class="soft">Procedures and forms found in the documents you can read.</p>
+{% for w in workflows %}<div class="card"><h2>{{ w.section }}</h2><p class="soft">{{ w.title }}, version {{ w.version }}</p>
+{% for step in w.steps %}<p><label class="check"><input type="checkbox"> {{ step }}</label></p>{% endfor %}
+{% if not w.steps %}<p class="pre">{{ w.text }}</p>{% endif %}
+{% if w.forms %}<p><b>Forms:</b> {{ w.forms|join(', ') }}</p>{% endif %}</div>
+{% else %}<div class="card">No procedures found. Documents with numbered steps or form codes such as “Form HR-01” appear here.</div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Analytics</h1><p class="tabs"><a href="{{ url_for('monitor') }}">Monitoring</a><a href="{{ url_for('gaps') }}">Knowledge gaps</a></p>
+<div class="card scroll"><h2>Knowledge gaps</h2>
+<p class="soft">{{ answered }} of {{ total }} questions found a supporting passage. These did not:</p>
+<table><tr><th>Question</th><th>Role</th><th>Times</th><th>Last asked (UTC)</th></tr>
+{% for q in gaps %}<tr><td>{{ q.question }}</td><td>{{ q.role }}</td><td>{{ q.times }}</td><td>{{ q.last }}</td></tr>
+{% else %}<tr><td colspan="4">No gaps recorded.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

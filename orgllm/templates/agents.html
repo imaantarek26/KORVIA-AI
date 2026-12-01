@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>AI Agent</h1><p class="soft">One knowledge agent answers every question in these steps.</p>
+<div class="card"><h2>Models</h2>
+<p><span class="dot {{ 'on' if status.embed }}"></span> Semantic search ({{ model.embed_model }}): {{ 'ready' if status.embed else 'not available, using keyword search' }}</p>
+<p><span class="dot {{ 'on' if status.chat }}"></span> Answer writing ({{ model.chat_model }}): {{ 'ready' if status.chat else 'not available, quoting passages' }}</p></div>
+<div class="card"><h2>Workflow</h2><ol>
+<li><b>Route:</b> greetings are answered directly.</li>
+<li><b>Rewrite:</b> follow-up questions are completed using your previous one.</li>
+<li><b>Filter:</b> only the latest documents your role can read are searched.</li>
+<li><b>Retrieve:</b> keyword and semantic search.</li>
+<li><b>Grade:</b> {{ 'on' if grading else 'off (optional)' }}.</li>
+<li><b>Answer:</b> written from the passages, with citations.</li>
+<li><b>Verify:</b> citations and numbers are checked; failed answers become quotes.</li></ol>
+<a class="button" href="{{ url_for('ask') }}">Ask a question</a></div>
+{% endblock %}

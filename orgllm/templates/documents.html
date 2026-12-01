@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1>Knowledge Hub</h1>
+{% if query %}<div class="card"><h2>Results for “{{ query }}”</h2>
+{% for r in results %}<details><summary>{{ r.title }}, version {{ r.version }}: {{ r.section }}</summary><p class="pre soft">{{ r.text }}</p></details>
+{% else %}<p>No matching passage in the documents you can read. Try other words, or ask in Chat.</p>{% endfor %}</div>{% endif %}
+<div class="card scroll"><h2>Library</h2><table>
+<tr><th>Title</th><th>Department</th><th>Version</th>{% if can_upload %}<th>Access</th><th>Status</th>{% endif %}</tr>
+{% for d in documents %}<tr><td><a href="{{ url_for('documents', q=d.title) }}">{{ d.title }}</a></td><td>{{ d.department }}</td><td>{{ d.version }}</td>{% if can_upload %}<td>{{ d.roles.replace(',', ', ') }}</td><td>{{ 'Current' if d.is_current else 'Superseded' }}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="5">No documents yet.</td></tr>{% endfor %}
+</table></div>
+{% if can_upload %}<div class="card" id="upload"><h2>Upload a document</h2>
+<p class="soft">Reusing a title adds a new version. Only the latest version is searched. Admins, and you, always have access.</p>
+<form method="post" action="{{ url_for('documents') }}" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Title<input name="title" required></label>
+<label>Department<input name="department" placeholder="HR, IT, Finance"></label>
+<label>File (PDF, DOCX, TXT, MD)<input type="file" name="file" accept=".pdf,.docx,.txt,.md" required></label>
+<p>Who can read it:
+{% for r in roles %}<label class="check"><input type="checkbox" name="roles" value="{{ r }}"> {{ r }}</label> {% endfor %}</p>
+<button>Upload</button></form></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% from "icons.html" import logo, icon %}{% block content %}
+<div class="home">
+<section>
+  <div class="hero"><div><h1>Welcome back, <em>{{ name.split()[0] }}</em>! <span aria-hidden="true">👋</span></h1><p>Your organizational AI assistant is here to help.</p><hr class="rule"></div></div>
+  <div class="actions">
+  {% for endpoint, picture, tone, title, text in [
+     ('ask','chat','copper','Ask Anything','Get instant answers from your organization'),
+     ('documents','doc','blue','Search Knowledge','Find documents & info'),
+     ('agents','bolt','green','View the Agent','See how answers are built'),
+     ('workflows','tree','violet','Start a Workflow','Get things done')] %}
+    <a class="action t-{{ tone }}" href="{{ url_for(endpoint) }}"><span class="{{ tone }}">{{ icon(picture) }}</span><b>{{ title }}</b><small>{{ text }}</small><em>{{ icon('arrow') }}</em></a>
+  {% endfor %}
+  </div>
+  <form class="composer" method="post" action="{{ url_for('ask') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <span class="spk">{{ icon('spark') }}</span>
+    <input name="question" placeholder="Ask KORVIA anything..." maxlength="500" required aria-label="Question"><button aria-label="Send">{{ icon('send') }}</button></form>
+  <div class="chips">
+    <form method="post" action="{{ url_for('ask') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <button name="question" value="How do I apply for leave?">{{ icon('chart') }} How do I apply for leave?</button>
+      <button name="question" value="What is the deadline for submitting expense receipts?">{{ icon('chart') }} Expense claim deadline</button></form>
+    <a href="{{ url_for('documents') }}">{{ icon('doc') }} Find company policies</a>
+  </div>
+  <div class="banner"><span>{{ icon('spark') }}</span>Smarter Work. Stronger Organization.</div>
+</section>
+<section class="side">
+  <div class="card"><h2>{{ icon('bank') }} Organization Overview</h2>
+    <div class="figures"><div>{{ icon('doc') }}<b>{{ stats.documents }}</b><small>Documents</small></div><div>{{ icon('users') }}<b>{{ stats.active_users }}</b><small>Active users (7d)</small></div><div>{{ icon('ok') }}<b>{{ stats.answer_rate }}</b><small>Answered</small></div></div>
+    <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="Questions per day, last 14 days">
+      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8a35c" stop-opacity=".3"/><stop offset="1" stop-color="#e8a35c" stop-opacity="0"/></linearGradient></defs>
+      <path d="{{ stats.line }} L300,70 L0,70 Z" fill="url(#fill)"/><path d="{{ stats.line }}" fill="none" stroke="#e8a35c" stroke-width="2"/></svg>
+    <small class="note">Questions per day, last 14 days</small></div>
+  <div class="card activity"><h2>{{ icon('clock') }} Recent Activity {% if g.user.role == 'admin' %}<a href="{{ url_for('monitor') }}">View all →</a>{% endif %}</h2>
+  <div class="timeline">{% for item in stats.activity %}<div class="{{ item.kind }}"><span>{{ icon({'document':'doc','answered':'check','refused':'search'}[item.kind]) }}</span><p title="{{ item.title }}">{{ item.title }}<small>{{ item.ago }}</small></p></div>
+  {% else %}<p>No activity yet.</p>{% endfor %}</div></div>
+</section>
+</div>
+{% endblock %}

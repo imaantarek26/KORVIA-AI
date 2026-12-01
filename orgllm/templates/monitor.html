@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Analytics</h1><p class="tabs"><a href="{{ url_for('monitor') }}">Monitoring</a><a href="{{ url_for('gaps') }}">Knowledge gaps</a></p>
+<div class="card"><h2>Monitoring</h2><div class="stats">
+{% for name, value in stats.items() %}<div><span class="soft">{{ name }}</span><b>{{ value }}</b></div>{% endfor %}
+</div></div>
+<div class="card"><h2>Recent runs</h2>
+{% for r in runs %}<details><summary>{{ r.question }} <span class="soft">({{ r.role }}, {{ 'answered' if r.answered else 'refused' }}, {{ r.latency_ms }} ms{% if r.feedback %}, {{ 'helpful' if r.feedback == 1 else 'not helpful' }}{% endif %})</span></summary>
+<ol>{% for t in r.steps %}<li><b>{{ t.step }}</b>: {{ t.detail }}</li>{% endfor %}</ol></details>
+{% else %}<p>No questions yet.</p>{% endfor %}</div>
+{% endblock %}

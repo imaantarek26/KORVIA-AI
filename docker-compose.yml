@@ -1,0 +1,21 @@
+# By default the app uses the Ollama already installed on your computer.
+# To run Ollama in Docker too (large download), see the README.
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]   # local access only: demo passwords
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      ORGLLM_MODEL: ${ORGLLM_MODEL:-llama3.2}
+      ORGLLM_MIN_SIMILARITY: ${ORGLLM_MIN_SIMILARITY:-0.6}
+      ORGLLM_SECRET: ${ORGLLM_SECRET:-}
+      ORGLLM_API_KEYS: ${ORGLLM_API_KEYS:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["appdata:/data"]
+  ollama:
+    image: ollama/ollama
+    profiles: ["bundled"]
+    volumes: ["models:/root/.ollama"]
+volumes:
+  appdata:
+  models:

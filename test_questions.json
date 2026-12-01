@@ -1,0 +1,22 @@
+[
+ {"role": "employee", "question": "How early must I send in a leave request?", "expect": "Leave Policy", "answer_has": "7"},
+ {"role": "employee", "question": "Who has to approve my time off?", "expect": "Leave Policy", "answer_has": "manager"},
+ {"role": "employee", "question": "Do I need a doctor's note if I am ill for three days?", "expect": "Leave Policy", "answer_has": "certificate"},
+ {"role": "employee", "question": "Which tool should I use to store my passwords?", "expect": "IT Security Policy", "answer_has": "password manager"},
+ {"role": "employee", "question": "How quickly must I report a missing device?", "expect": "IT Security Policy", "answer_has": "1 hour"},
+ {"role": "employee", "question": "What extra security is needed when working outside the office?", "expect": "IT Security Policy", "answer_has": "multi-factor"},
+ {"role": "employee", "question": "Which form do I use to claim an expense?", "expect": "Expense Claims", "answer_has": "FIN-02"},
+ {"role": "employee", "question": "What proof of payment must I attach to a claim?", "expect": "Expense Claims", "answer_has": "receipt"},
+ {"role": "employee", "question": "What happens when my probation ends?", "expect": "Employee Onboarding", "answer_has": "review"},
+ {"role": "employee", "question": "Who hands new employees their laptop?", "expect": "Employee Onboarding", "answer_has": "helpdesk"},
+ {"role": "employee", "question": "What training must be completed in the first week?", "expect": "Employee Onboarding", "answer_has": "security awareness"},
+ {"role": "hr", "question": "How much does a G1 employee earn per month?", "expect": "Salary Bands", "answer_has": "80,000"},
+ {"role": "admin", "question": "Which city is the company expanding to?", "expect": "Expansion Plan", "answer_has": "Lahore"},
+ {"role": "employee", "question": "What is the paternity leave policy?", "expect": null, "answer_has": null},
+ {"role": "employee", "question": "Can I claim mileage for using my own car?", "expect": null, "answer_has": null},
+ {"role": "employee", "question": "Is there an allowance for home internet?", "expect": null, "answer_has": null},
+ {"role": "employee", "question": "How do I book a meeting room?", "expect": null, "answer_has": null},
+ {"role": "employee", "question": "How much does a G1 employee earn per month?", "expect": null, "answer_has": null},
+ {"role": "employee", "question": "Which city is the company expanding to?", "expect": null, "answer_has": null},
+ {"role": "hr", "question": "Which city is the company expanding to?", "expect": null, "answer_has": null}
+]

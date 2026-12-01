@@ -1,0 +1,60 @@
+{% from "icons.html" import logo, icon %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KORVIA AI</title>
+<link rel="icon" href="data:,">
+<script>try{if(localStorage.getItem("korvia-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='korvia.css') }}">
+</head>
+<body>
+<svg class="backdrop" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8a35c" stop-opacity="0"/><stop offset=".6" stop-color="#f0b36c"/><stop offset="1" stop-color="#c9772b" stop-opacity="0"/></linearGradient>
+<radialGradient id="globe" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#2a2420"/><stop offset="1" stop-color="#0b0a0c" stop-opacity="0"/></radialGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9772b" stop-opacity=".35"/><stop offset="1" stop-color="#0b0a0c" stop-opacity="0"/></linearGradient>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<path d="M600 420C760 250 1100 190 1460 330C1300 520 900 600 600 420z" fill="url(#globe)" opacity=".7"/>
+<g fill="none" stroke="url(#arc)"><path d="M930 372C1100 150 1330 80 1700 185" stroke-width="22" filter="url(#blur)" opacity=".7"/><path d="M930 372C1100 150 1330 80 1700 185" stroke-width="2.5"/></g>
+<path d="M254 880C420 840 560 880 760 941H254z" fill="url(#wave)"/><path d="M254 880C420 840 560 880 760 941" fill="none" stroke="#e8a35c" stroke-width="1.5" opacity=".6"/></svg>
+
+{% if g.user %}
+<div class="app">
+<aside>
+  <a class="brand" href="{{ url_for('home') }}">{{ logo(66, 'side') }}<strong>KORVIA AI</strong><small>One Organization. One Intelligence.</small></a>
+  <nav>
+  {% set items = [('home','home','Dashboard'),('ask','chat','Chat'),('documents','hub','Knowledge Hub'),('agents','agent','AI Agents'),('workflows','flow','Workflows')] %}
+  {% if g.user.role == 'admin' %}{% set items = items + [('monitor','chart','Analytics')] %}{% endif %}
+  {% for endpoint, picture, label in items + [('settings','gear','Settings')] %}
+    <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'monitor' and request.endpoint == 'gaps') %}class="active" aria-current="page"{% endif %}>{{ icon(picture) }}<span>{{ label }}</span></a>
+  {% endfor %}
+  </nav>
+  <div class="powered">{{ icon('spark') }}<span>Powered by<br><b>KORVIA AI</b></span><a class="explore" href="{{ url_for('agents') }}">Explore Features {{ icon('arrow') }}</a></div>
+  <details class="pmenu"><summary class="person"><span class="avatar">{{ initials }}<i></i></span><span><b>{{ name }}</b><small>{{ g.user.role|upper if g.user.role == 'hr' else g.user.role|title }}</small></span>{{ icon('down') }}</summary>
+    <div><a href="{{ url_for('settings') }}">Settings</a><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Sign out</button></form></div></details>
+</aside>
+<div class="content">
+  <div class="topbar">
+    <form class="search" action="{{ url_for('documents') }}" role="search">{{ icon('search') }}
+      <input id="global-search" name="q" value="{{ query|default('') }}" placeholder="Search across your organization..." aria-label="Search documents" maxlength="200"><kbd>Ctrl + K</kbd></form>
+    <details class="menu bell"><summary aria-label="Latest documents">{{ icon('bell') }}{% if fresh %}<i>{{ fresh }}</i>{% endif %}</summary>
+      <div><b>Latest documents</b>{% for n in news %}<a href="{{ url_for('documents', q=n.title) }}">{{ n.title }} <small>{{ n.ago }}</small></a>{% else %}<span>No documents yet.</span>{% endfor %}</div></details>
+    <button type="button" class="theme" id="theme" aria-label="Switch light or dark theme">{{ icon('sun') }}</button>
+  </div>
+  <main>
+  {% for message in get_flashed_messages() %}<div class="card flash" role="status">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+  </main>
+</div>
+</div>
+<script>
+document.getElementById("theme").addEventListener("click", () => { const light = document.documentElement.dataset.theme !== "light"; if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme; try { localStorage.setItem("korvia-theme", light ? "light" : "dark"); } catch (e) {} });
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("global-search").focus(); } });
+</script>
+{% else %}
+<main class="signin">
+{% for message in get_flashed_messages() %}<div class="card flash" role="status">{{ message }}</div>{% endfor %}
+{% block signin %}{% endblock %}
+</main>
+{% endif %}
+</body>
+</html>

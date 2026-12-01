@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python evaluate.py --offline
+      - run: docker build -t org-llm .
+      - name: Start the container and check it responds
+        run: |
+          docker run -d --name app -p 127.0.0.1:8000:8000 org-llm
+          curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://127.0.0.1:8000/health
+      - if: failure()
+        run: docker logs app || true

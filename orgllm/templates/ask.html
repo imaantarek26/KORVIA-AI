@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Ask the knowledge base</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<input name="question" value="{{ question }}" maxlength="500" placeholder="How do I apply for annual leave?" required autofocus>
+<button>Ask</button></form>
+{% if previous %}<form method="post" class="row" style="margin-top:12px"><input type="hidden" name="csrf" value="{{ csrf }}">
+<span class="soft">Follow-ups refer to: “{{ previous }}”</span><button class="plain" name="reset" value="1">New topic</button></form>{% endif %}
+</div>
+{% if result %}
+<div class="card"><h3>Answer</h3><div class="pre">{{ result.text }}</div>
+{% if result.mode == 'quote' %}<p class="soft">This is the closest passage quoted word for word, because no verified model answer was available.</p>{% endif %}
+<form method="post" action="{{ url_for('feedback', trace_id=trace_id) }}" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<span class="soft">Was this helpful?</span><button class="plain" name="rating" value="up">Yes</button><button class="plain" name="rating" value="down">No</button></form>
+</div>
+{% if result.workflow %}<div class="card"><h3>Your checklist</h3>
+{% for step in result.workflow.steps %}<p><label><input type="checkbox"> {{ step }}</label></p>{% endfor %}
+{% if result.workflow.forms %}<p><b>Forms:</b> {{ result.workflow.forms|join(', ') }}</p>{% endif %}
+<p class="soft">Taken from source [1].</p></div>{% endif %}
+{% if result.sources %}<div class="card"><h3>Sources</h3>
+{% for s in result.sources %}
+<details><summary>[{{ loop.index }}] {{ s.title }}, version {{ s.version }}: {{ s.section }}</summary><p class="pre soft">{{ s.text }}</p></details>
+{% endfor %}</div>{% endif %}
+<div class="card"><details><summary>How this answer was produced ({{ result.latency_ms }} ms)</summary>
+<ol>{% for t in result.trace %}<li><b>{{ t.step }}</b>: {{ t.detail }}</li>{% endfor %}</ol></details></div>
+{% endif %}
+{% endblock %}
